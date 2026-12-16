@@ -5,6 +5,8 @@ import ZalenJSON from "./zalen.json";
 import { ZaalType } from "./types.ts";
 import Pijl from "../../components/Pijl/Pijl.tsx";
 import React from "react";
+import KerstVakantie from "../../components/Banners/KerstVakantie.tsx";
+
 const FlexEnVergaderRuimte: React.FunctionComponent = () => {
   const Zalen = ZalenJSON.map((zaal: ZaalType) => (
     <AanbodBlock {...zaal} to={zaal.index.toString()} key={zaal.index} />
@@ -12,6 +14,7 @@ const FlexEnVergaderRuimte: React.FunctionComponent = () => {
 
   return (
     <main>
+      <KerstVakantie />
       <div className={"block-container"}>
         <Block
           variant={"groen"}
