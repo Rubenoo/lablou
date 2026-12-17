@@ -7,10 +7,12 @@ import HomeCarousel from "../../components/Carousel/HomeCarousel.tsx";
 import Agenda from "../Agenda/Agenda.tsx";
 import CTABlockNieuwsbrief from "../../components/CTABlock/CTABlockNieuwsbrief.tsx";
 import { scrollTo } from "../../components/utils.ts";
+import KerstVakantie from "../../components/Banners/KerstVakantie.tsx";
 
 const Home: React.FunctionComponent = () => {
   return (
     <main>
+      <KerstVakantie />
       <div className={"block-container"}>
         <Block
           variant={"roze"}
