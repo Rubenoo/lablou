@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
-import { createHashRouter, RouterProvider } from "react-router";
+import { createHashRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import FlexEnVergaderRuimte from "./pages/Flexruimtes/FlexEnVergaderRuimte.tsx";
 import KantoorEnAtelierRuimte from "./pages/KantoorEnAtelierRuimte/KantoorEnAtelierRuimte.tsx";
 import OverHetLab from "./pages/OverHetLab/OverHetLab.tsx";

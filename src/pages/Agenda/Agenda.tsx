@@ -119,49 +119,49 @@ const Agenda: React.FC = () => {
   dayjs.locale("nl");
 
   useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const sheetId = "1NaggbYbYfJhBhYHShtdIl-VOseZ8832XhdCBcxmjIu8";
+        const gid = "2083042934";
+        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
+
+        const response = await fetch(url);
+        const csvData = await response.text();
+
+        // Use PapaParse to parse the CSV
+        const results = Papa.parse<string[]>(csvData, {
+          header: false,
+          skipEmptyLines: true,
+        });
+
+        const rows = results.data;
+
+        // CSV order: id, created_at, remote_ip, location, titel, ondertitel, beschrijving, link, email, startdatum, einddatum, wachtwoord
+        const dataRows = rows.slice(1);
+
+        const mappedSubmissions: Event[] = dataRows
+          .filter((row) => row.length >= 11) // Basic validation
+          .map((row) => ({
+            id: Number.parseInt(row[0]) || Math.random(),
+            titel: row[4] || "",
+            ondertitel: row[5] || "",
+            beschrijving: row[6] || "",
+            link: row[7] || undefined,
+            email: row[8] || undefined,
+            startdatum: row[9] || "",
+            einddatum: row[10] || "",
+          }));
+
+        setSubmissions(mappedSubmissions);
+      } catch (error) {
+        console.error("Error fetching events:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     void fetchEvents();
   }, []);
-
-  const fetchEvents = async () => {
-    try {
-      const sheetId = "1NaggbYbYfJhBhYHShtdIl-VOseZ8832XhdCBcxmjIu8";
-      const gid = "2083042934";
-      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
-
-      const response = await fetch(url);
-      const csvData = await response.text();
-
-      // Use PapaParse to parse the CSV
-      const results = Papa.parse<string[]>(csvData, {
-        header: false,
-        skipEmptyLines: true,
-      });
-
-      const rows = results.data;
-
-      // CSV order: id, created_at, remote_ip, location, titel, ondertitel, beschrijving, link, email, startdatum, einddatum, wachtwoord
-      const dataRows = rows.slice(1);
-
-      const mappedSubmissions: Event[] = dataRows
-        .filter((row) => row.length >= 11) // Basic validation
-        .map((row) => ({
-          id: Number.parseInt(row[0]) || Math.random(),
-          titel: row[4] || "",
-          ondertitel: row[5] || "",
-          beschrijving: row[6] || "",
-          link: row[7] || undefined,
-          email: row[8] || undefined,
-          startdatum: row[9] || "",
-          einddatum: row[10] || "",
-        }));
-
-      setSubmissions(mappedSubmissions);
-    } catch (error) {
-      console.error("Error fetching events:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const groupEventsByMonth = () => {
     const grouped: GroupedEventsByMonth = {};
