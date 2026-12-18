@@ -8,8 +8,8 @@ export default defineConfig({
   base: "/",
   resolve: {
     alias: {
-      "~bootstrap": path.resolve(__dirname, "node_modules/bootstrap"),
-      "@assets": path.resolve(__dirname, "public/assets"),
+      "~bootstrap": path.resolve(import.meta.dirname, "node_modules/bootstrap"),
+      "@assets": path.resolve(import.meta.dirname, "public/assets"),
     },
   },
   plugins: [react(), svgr()],

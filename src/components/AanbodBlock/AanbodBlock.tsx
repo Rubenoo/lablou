@@ -1,7 +1,7 @@
 import "./styles.scss";
 import StyledButton from "../Button/Button.tsx";
 import { ZaalType } from "../../pages/Flexruimtes/types.ts";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 
 type AanbodBlockProps = ZaalType & {
   className?: string;

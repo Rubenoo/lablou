@@ -1,7 +1,7 @@
 import { Nav, Navbar, Offcanvas } from "react-bootstrap";
 import "./styles.scss";
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import Logo from "../Logo/Logo.tsx";
 import WhatsappButton from "../Whatsapp/Whatsapp.tsx";
 

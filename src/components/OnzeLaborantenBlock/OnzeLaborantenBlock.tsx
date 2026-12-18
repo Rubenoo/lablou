@@ -16,7 +16,7 @@ type Website = {
 };
 
 const OnzeLaborantenBlock: React.FunctionComponent = () => {
-  const laboranten: Laborant[] = LaborantenJson as Laborant[];
+  const laboranten: Laborant[] = LaborantenJson;
 
   const laborantenElements = laboranten?.map(
     ({ titel, websites }: Laborant, index) => (
